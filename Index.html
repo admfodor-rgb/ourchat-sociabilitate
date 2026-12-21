@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>OurChat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="Acasa">
+    <h1 id="titlu">OurChat</h1>
+    <h2>Bine ai venit utilizator!</h2>
+  </div>
+
+  <div>
+    <label for="day-bar"><strong>Progresul de azi:</strong> <span id="day-percent">0%</span></label><br>
+    <progress id="day-bar" value="0" max="100" style="width: 300px; height: 24px;"></progress>
+  </div>
+
+  <div class="card">
+    <h3>Provocarea zilei</h3>
+    <p id="challenge-text">încărcăm o provocare...</p>
+    <label>
+      <input type="checkbox" id="challenge-done"> Mark as completed
+    </label>
+  </div>
+
+  
+  <div id="quiz-box" class="card">
+    <h3>Quiz de sociabilitate</h3>
+    <p id="scor">Scor: 0</p>
+    <button id="start">START</button>
+    <p id="intrebare"></p>
+    <div id="raspunsuri"></div>
+    <p id="mesaj"></p>
+  </div>
+
+  <script>
+    const challenges = [
+      "Salută o persoană nouă astăzi și zâmbește-i.",
+      "Întreabă un coleg cum i-a mers ziua.",
+      "Fă un compliment sincer cuiva din jurul tău.",
+      "Începe o scurtă conversație despre un hobby comun.",
+      "Menține contactul vizual când vorbești cu cineva.",
+      "Trimite un mesaj unui prieten cu care nu ai mai vorbit demult.",
+      "Mulțumește cuiva pentru un gest mic, chiar și unui necunoscut."
+    ];
+
+    const todayIndex = Math.floor(Date.now() / 86400000);
+    const todaysChallenge = challenges[todayIndex % challenges.length];
+
+    document.getElementById('challenge-text').textContent = todaysChallenge;
+
+    const checkbox = document.getElementById('challenge-done');
+    const storageKey = 'challenge_' + todayIndex;
+    checkbox.checked = localStorage.getItem(storageKey) === 'true';
+    checkbox.addEventListener('change', function() {
+      localStorage.setItem(storageKey, checkbox.checked);
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
