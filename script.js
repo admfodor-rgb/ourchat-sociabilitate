@@ -7,6 +7,9 @@ const zonaScor = document.getElementById("scor");
 const zonaIntrebare = document.getElementById("intrebare");
 const zonaRaspunsuri = document.getElementById("raspunsuri");
 const zonaMesaj = document.getElementById("mesaj");
+const zonaRecord = document.getElementById("record");
+let celMaiBunScor = Number(localStorage.getItem("ourchat_record")) || 0;
+zonaRecord.textContent = "Cel mai bun scor: " + celMaiBunScor;
 
 const intrebari = [
   {
@@ -35,6 +38,8 @@ butonStart.addEventListener("click", function () {
   scor = 0;
   indexIntrebare = 0;
   zonaScor.textContent = "Scor: " + scor;
+  zonaRecord.classList.remove("record-nou");
+  
   butonStart.style.display = "none";
   afiseazaIntrebare();
 });
@@ -91,6 +96,12 @@ function finalizeazaQuiz() {
   zonaRaspunsuri.innerHTML = "";
   zonaMesaj.style.color = "#1e3a8a";
   zonaMesaj.textContent = "Scorul tău final este: " + scor + " / " + (intrebari.length * 10) + " puncte.";
+  if (scor > celMaiBunScor) {
+    celMaiBunScor = scor;
+    localStorage.setItem("ourchat_record", celMaiBunScor);
+    zonaRecord.textContent = "Cel mai bun scor: " + celMaiBunScor + " (Record nou!)";
+    zonaRecord.classList.add("record-nou");
+  }
   butonStart.textContent = "Reia Quiz-ul";
   butonStart.style.display = "inline-block";
 }

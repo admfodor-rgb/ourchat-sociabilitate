@@ -80,3 +80,18 @@ h2 {
   margin-top: 12px;
   min-height: 24px;
 }
+/* Stilul zonei pentru cel mai bun scor */
+#record {
+  font-weight: bold;
+  font-size: 16px;
+  color: #d97706; /* portocaliu-auriu pentru a se deosebi de scorul curent */
+  margin-top: -8px;
+}
+
+/* Evidențiere vizuală atunci când utilizatorul stabilește un record nou */
+.record-nou {
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  padding: 6px;
+}
